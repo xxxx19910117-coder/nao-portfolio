@@ -1,5 +1,7 @@
 const menuToggle = document.querySelector('.menu-toggle');
 const siteNav = document.querySelector('.site-nav');
+const revealElements = document.querySelectorAll('.fade-in');
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 menuToggle.addEventListener('click', () => {
   const isOpen = menuToggle.classList.toggle('open');
@@ -17,16 +19,35 @@ document.querySelectorAll('.site-nav a').forEach((link) => {
   });
 });
 
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.12 });
+if (prefersReducedMotion) {
+  revealElements.forEach((element) => element.classList.add('visible'));
+} else {
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
 
-document.querySelectorAll('.fade-in').forEach((element, index) => {
-  element.style.transitionDelay = `${Math.min(index * 70, 350)}ms`;
-  revealObserver.observe(element);
-});
+  revealElements.forEach((element) => {
+    element.style.transitionDelay = `${element.dataset.revealDelay || 0}ms`;
+    revealObserver.observe(element);
+  });
+}
+
+const skillCards = document.querySelectorAll('.skill-card');
+
+if (!prefersReducedMotion && skillCards.length) {
+  const skillOnceObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in-view');
+        skillOnceObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  skillCards.forEach((card) => skillOnceObserver.observe(card));
+}

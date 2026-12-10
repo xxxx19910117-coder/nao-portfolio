@@ -10,6 +10,30 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <style>
+    .fade-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    .js .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .js .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .js .fade-in,
+      .js .fade-in.visible {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
     .work-visual {
       height: min(45vw, 644px);
     }
@@ -31,6 +55,25 @@
     .cafe-preview {
       object-fit: cover;
       object-position: center;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .work-visual .work-preview {
+        transition: transform 0.6s ease;
+        transform-origin: center center;
+      }
+
+      .work-visual:hover .work-preview {
+        transform: scale(1.05);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .work-visual .work-preview,
+      .work-visual:hover .work-preview {
+        transition: none;
+        transform: none;
+      }
     }
 
     .work-card + .work-card {
@@ -117,6 +160,198 @@
       font: 10px/1.8 var(--mono);
     }
 
+    .skills-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 40px;
+      padding-top: 100px;
+    }
+
+    .skills-heading p {
+      margin: 0;
+      color: #92928c;
+      font-size: 14px;
+    }
+
+    .skill-card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 70px;
+    }
+
+    .skill-card {
+      min-height: 350px;
+      padding: 24px;
+      border: 1px solid #41413d;
+      background: #191a19;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .skill-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #8e8e88;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+    }
+
+    .skill-illustration {
+      display: grid;
+      min-height: 150px;
+      place-items: center;
+      margin: 24px 0 25px;
+      border-bottom: 1px solid #30302d;
+    }
+
+    .skill-illustration svg {
+      width: min(100%, 190px);
+      height: 125px;
+      overflow: visible;
+    }
+
+    .skill-illustration svg * {
+      fill: none;
+      stroke: #b8b8b0;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.5;
+    }
+
+    .skill-card h3 {
+      margin: 0;
+      color: #f0f0eb;
+      font-size: 21px;
+      font-weight: 500;
+      letter-spacing: -.04em;
+    }
+
+    .skill-card-text {
+      margin: 8px 0 18px;
+      color: #92928c;
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .skill-tags span {
+      padding: 4px 8px;
+      border: 1px solid #51514c;
+      color: #b8b8b0;
+      font: 9px var(--mono);
+      letter-spacing: .04em;
+    }
+
+    .skill-phone {
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .skill-card.is-in-view .skill-phone {
+      animation: skill-phone-float 5.2s ease-in-out 1 forwards;
+    }
+
+    .web-layout {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+
+    .skill-card.is-in-view .web-layout {
+      animation: skill-line-draw 5.2s ease-in-out 1 forwards;
+    }
+
+    .code-line,
+    .code-symbol,
+    .code-cursor {
+      opacity: 1;
+    }
+
+    .skill-card.is-in-view .code-line,
+    .skill-card.is-in-view .code-symbol {
+      animation: code-type 4.8s steps(1, end) 1 forwards;
+    }
+
+    .skill-card.is-in-view .code-line-2 { animation-delay: .18s; }
+    .skill-card.is-in-view .code-line-3 { animation-delay: .36s; }
+    .skill-card.is-in-view .code-symbol { animation-delay: .54s; }
+
+    .skill-card.is-in-view .code-cursor {
+      animation: code-cursor-blink 4.8s steps(1, end) 1 forwards;
+    }
+
+    .direction-step {
+      opacity: 1;
+    }
+
+    .skill-card.is-in-view .direction-step {
+      animation: direction-highlight 5.4s ease-in-out 1 forwards;
+    }
+
+    .skill-card.is-in-view .direction-step-2 { animation-delay: .35s; }
+    .skill-card.is-in-view .direction-step-3 { animation-delay: .7s; }
+    .skill-card.is-in-view .direction-step-4 { animation-delay: 1.05s; }
+
+    @keyframes skill-phone-float {
+      0%, 100% { transform: translateY(3px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes skill-line-draw {
+      0%, 12% { stroke-dashoffset: 420; opacity: .35; }
+      35%, 82% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: 0; opacity: 1; }
+    }
+
+    @keyframes code-type {
+      0%, 12% { opacity: .2; }
+      28%, 82% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes code-cursor-blink {
+      0%, 38% { opacity: 1; }
+      39%, 48% { opacity: 0; }
+      49%, 58% { opacity: 1; }
+      59%, 68% { opacity: 0; }
+      69%, 100% { opacity: 1; }
+    }
+
+    @keyframes direction-highlight {
+      0%, 15% { opacity: .28; stroke: #b8b8b0; }
+      28%, 58% { opacity: 1; stroke: #f0f0eb; }
+      72%, 100% { opacity: 1; stroke: #b8b8b0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .skill-card.is-in-view .skill-phone,
+      .skill-card.is-in-view .web-layout,
+      .skill-card.is-in-view .code-line,
+      .skill-card.is-in-view .code-symbol,
+      .skill-card.is-in-view .code-cursor,
+      .skill-card.is-in-view .direction-step {
+        animation: none;
+      }
+
+      .web-layout,
+      .code-line,
+      .code-symbol,
+      .code-cursor,
+      .direction-step {
+        opacity: 1;
+        stroke-dashoffset: 0;
+      }
+    }
+
     .about h2,
     .works h2,
     .skills h2,
@@ -178,6 +413,11 @@
 
       .works-heading {
         padding-top: clamp(56px, 9vw, 78px);
+      }
+
+      .skill-card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        margin-top: 56px;
       }
 
       .work-info {
@@ -262,6 +502,26 @@
         padding-top: clamp(48px, 12vw, 65px);
       }
 
+      .skills-heading {
+        display: block;
+        padding-top: clamp(48px, 12vw, 65px);
+      }
+
+      .skills-heading p {
+        margin-top: 22px;
+      }
+
+      .skill-card-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin-top: 48px;
+      }
+
+      .skill-card {
+        min-height: 0;
+        padding: 22px;
+      }
+
       .service-grid {
         grid-template-columns: 1fr;
         margin-top: 48px;
@@ -292,6 +552,7 @@
       }
     }
   </style>
+  <script>document.documentElement.classList.add('js');</script>
   <script defer src="script.js"></script>
 </head>
 <body>
@@ -312,13 +573,13 @@
 
   <main id="top">
     <section class="hero section-pad">
-      <div class="hero-meta fade-in"><span>PORTFOLIO / 2026—</span><span>WEB DESIGN &amp; DEVELOPMENT</span></div>
+      <div class="hero-meta fade-in" data-reveal-delay="0"><span>PORTFOLIO / 2026—</span><span>WEB DESIGN &amp; DEVELOPMENT</span></div>
       <div class="hero-copy">
-        <p class="eyebrow fade-in">Webを、もっと自分らしく。</p>
-        <h1 class="fade-in">Designing<br><em>quiet impact.</em></h1>
-        <p class="hero-lead fade-in">伝えたいことを丁寧に整理して、<br>見る人の記憶に残るWebサイトへ。</p>
+        <p class="eyebrow fade-in" data-reveal-delay="140">Webを、もっと自分らしく。</p>
+        <h1 class="fade-in" data-reveal-delay="40">Designing<br><em>quiet impact.</em></h1>
+        <p class="hero-lead fade-in" data-reveal-delay="220">伝えたいことを丁寧に整理して、<br>見る人の記憶に残るWebサイトへ。</p>
       </div>
-      <div class="hero-bottom fade-in">
+      <div class="hero-bottom fade-in" data-reveal-delay="340">
         <a class="scroll-cue" href="#about"><span class="scroll-line"></span>SCROLL TO EXPLORE</a>
         <div class="hero-mark" aria-hidden="true"><span>01</span><span class="mark-circle"></span></div>
       </div>
@@ -327,8 +588,8 @@
     <section class="about section-pad" id="about">
       <div class="section-label"><span>01</span><span>ABOUT</span></div>
       <div class="about-grid">
-        <h2><span class="about-heading-first">人に寄り添い、</span><br><em><span class="about-heading-second">想いをカタチにする</span><br><span class="about-heading-third">Web制作。</span></em></h2>
-        <div class="about-text">
+        <h2 class="fade-in" data-reveal-delay="0"><span class="about-heading-first">人に寄り添い、</span><br><em><span class="about-heading-second">想いをカタチにする</span><br><span class="about-heading-third">Web制作。</span></em></h2>
+        <div class="about-text fade-in" data-reveal-delay="140">
           <p class="lead-text">はじめまして、naoです。</p>
           <p>理学療法士として約10年間、一人ひとりの悩みや目標に向き合い、相手の立場に立って考えることを大切にしてきました。<br><br>その経験を活かし、Web制作でもお客様の想いや事業の魅力を丁寧に汲み取り、見る人に伝わるホームページづくりを心がけています。<br><br>HTML・CSS・JavaScriptを使用したWebサイト制作に取り組み、クリエイターの公式サイト制作から公開・納品までを経験しました。<br><br>デザインの美しさだけでなく、見やすさ・使いやすさ・お問い合わせへのつながりを大切にしています。<br><br>小さなご相談にも誠実に向き合い、安心してお任せいただけるWeb制作者を目指しています。</p>
         </div>
@@ -337,32 +598,32 @@
 
     <section class="works section-pad" id="works">
       <div class="section-label"><span>02</span><span>SELECTED WORKS</span></div>
-      <div class="works-heading"><h2>つくったもの。</h2><p>目的やターゲットに合わせて、<br>デザインと使いやすさを考えたWebサイトを制作しています。</p></div>
+      <div class="works-heading"><h2 class="fade-in" data-reveal-delay="0">つくったもの。</h2><p class="fade-in" data-reveal-delay="120">目的やターゲットに合わせて、<br>デザインと使いやすさを考えたWebサイトを制作しています。</p></div>
       <a class="work-card" href="https://xxxx19910117-coder.github.io/nico-official-website/" target="_blank" rel="noopener noreferrer" aria-label="NICO OFFICIAL WEBSITEのプロジェクト詳細">
-        <div class="work-visual">
+        <div class="work-visual fade-in" data-reveal-delay="0">
           <img class="work-preview nico-preview" src="nico-preview.png" alt="NICO OFFICIAL WEBSITEのWebサイトプレビュー">
         </div>
-        <div class="work-info">
+        <div class="work-info fade-in" data-reveal-delay="140">
           <div><p class="work-type">CLIENT PROJECT / OFFICIAL WEBSITE</p><h3>NICO OFFICIAL WEBSITE</h3></div>
           <div class="work-detail"><p>美容・暮らし・育児を中心に活動するクリエイターの公式サイト。プロフィールや制作実績、サービス内容を整理し、企業からの仕事依頼につながる導線を設計しました。</p><p>担当範囲：デザイン・コーディング・公開・運用</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
           <span class="view-project">VIEW PROJECT <b>↗</b></span>
         </div>
       </a>
       <a class="work-card" href="https://xxxx19910117-coder.github.io/cafe-hinata/" target="_blank" rel="noopener noreferrer" aria-label="café hinataのプロジェクト詳細">
-        <div class="work-visual">
+        <div class="work-visual fade-in" data-reveal-delay="80">
           <img class="work-preview cafe-preview" src="cafe-hinata-preview.jpg" alt="café hinataのWebサイトプレビュー">
         </div>
-        <div class="work-info">
+        <div class="work-info fade-in" data-reveal-delay="220">
           <div><p class="work-type">MOCK PROJECT / NATURAL CAFE</p><h3>café hinata</h3></div>
           <div class="work-detail"><p>架空のナチュラルカフェを想定して制作した、5ページ構成のホームページです。店舗紹介・メニュー・アクセス・お問い合わせページを設け、店舗の魅力が伝わるナチュラルなデザインと、スマートフォンでも見やすいレイアウトを意識しました。</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
           <span class="view-project">VIEW PROJECT <b>↗</b></span>
         </div>
       </a>
       <a class="work-card" href="https://saturdaynight-fightclub.com/" target="_blank" rel="noopener noreferrer" aria-label="Fight Clubのプロジェクト詳細">
-        <div class="work-visual">
+        <div class="work-visual fade-in" data-reveal-delay="160">
           <img class="work-preview" src="fightclub-preview.png" alt="Fight ClubのWebサイトプレビュー">
         </div>
-        <div class="work-info">
+        <div class="work-info fade-in" data-reveal-delay="300">
           <div><p class="work-type">CLIENT PROJECT / OFFICIAL WEBSITE</p><h3>Fight Club</h3></div>
           <div class="work-detail"><p>横浜・戸塚を中心に活動するボクシングクラブの公式サイト。クラブの理念や練習内容、活動場所、参加料金などの情報を整理し、クラブの魅力や仲間の雰囲気が伝わるWebサイトを制作しました。</p><p>担当範囲：デザイン・コーディング・公開・運用</p><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
           <span class="view-project">VIEW PROJECT <b>↗</b></span>
@@ -373,31 +634,77 @@
 
     <section class="skills section-pad" id="skills">
       <div class="section-label"><span>03</span><span>SKILLS</span></div>
-      <div class="skills-grid">
-        <div><h2>できること。</h2><p>目的とユーザーを見つめながら、<br>設計から実装まで丁寧に進めます。</p></div>
-        <div class="skill-list">
-          <div class="skill-row"><span>01</span><h3>Web Design</h3><p>構成設計 / UIデザイン / レスポンシブ</p></div>
-          <div class="skill-row"><span>02</span><h3>Front-end</h3><p>HTML / CSS / JavaScript</p></div>
-          <div class="skill-row"><span>03</span><h3>Direction</h3><p>ヒアリング / 情報整理 / 改善提案</p></div>
-        </div>
+      <div class="skills-heading">
+        <h2>できること。</h2>
+        <p>目的とユーザーを見つめながら、<br>設計から実装まで丁寧に進めます。</p>
+      </div>
+      <div class="skill-card-grid">
+        <article class="skill-card fade-in" data-reveal-delay="0">
+          <div class="skill-card-top"><span>01</span><span>WEB DESIGN</span></div>
+          <div class="skill-illustration" aria-hidden="true">
+            <svg viewBox="0 0 220 140" role="img">
+              <rect class="web-layout" x="16" y="22" width="142" height="88" rx="5"></rect>
+              <line class="web-layout" x1="16" y1="42" x2="158" y2="42"></line>
+              <circle cx="29" cy="32" r="2"></circle><circle cx="38" cy="32" r="2"></circle><circle cx="47" cy="32" r="2"></circle>
+              <line class="web-layout" x1="42" y1="122" x2="132" y2="122"></line><line class="web-layout" x1="86" y1="110" x2="86" y2="122"></line>
+              <g class="skill-phone"><rect x="150" y="57" width="48" height="72" rx="6"></rect>
+              <line x1="160" y1="68" x2="188" y2="68"></line><line x1="160" y1="75" x2="181" y2="75"></line>
+              <circle cx="174" cy="119" r="3"></circle></g>
+            </svg>
+          </div>
+          <h3>Web Design</h3>
+          <p class="skill-card-text">構成設計 / UIデザイン / レスポンシブ</p>
+          <div class="skill-tags"><span>STRUCTURE</span><span>UI DESIGN</span><span>RESPONSIVE</span></div>
+        </article>
+        <article class="skill-card fade-in" data-reveal-delay="100">
+          <div class="skill-card-top"><span>02</span><span>FRONT-END</span></div>
+          <div class="skill-illustration" aria-hidden="true">
+            <svg viewBox="0 0 220 140" role="img">
+              <rect x="15" y="20" width="190" height="104" rx="5"></rect>
+              <line x1="15" y1="42" x2="205" y2="42"></line>
+              <circle cx="29" cy="31" r="2"></circle><circle cx="38" cy="31" r="2"></circle><circle cx="47" cy="31" r="2"></circle>
+              <polyline class="code-symbol" points="43,68 32,78 43,88"></polyline><polyline class="code-symbol" points="92,68 103,78 92,88"></polyline><line class="code-symbol" x1="75" y1="64" x2="59" y2="92"></line>
+              <line class="code-line code-line-1" x1="125" y1="65" x2="184" y2="65"></line><line class="code-line code-line-2" x1="125" y1="78" x2="173" y2="78"></line><line class="code-line code-line-3" x1="125" y1="91" x2="181" y2="91"></line>
+              <line class="code-cursor" x1="187" y1="84" x2="187" y2="98"></line>
+            </svg>
+          </div>
+          <h3>Front-end</h3>
+          <p class="skill-card-text">HTML / CSS / JavaScript</p>
+          <div class="skill-tags"><span>HTML</span><span>CSS</span><span>JAVASCRIPT</span></div>
+        </article>
+        <article class="skill-card fade-in" data-reveal-delay="200">
+          <div class="skill-card-top"><span>03</span><span>DIRECTION</span></div>
+          <div class="skill-illustration" aria-hidden="true">
+            <svg viewBox="0 0 220 140" role="img">
+              <rect class="direction-step direction-step-1" x="72" y="12" width="76" height="28" rx="4"></rect>
+              <rect class="direction-step direction-step-2" x="20" y="98" width="64" height="28" rx="4"></rect><rect class="direction-step direction-step-3" x="78" y="58" width="64" height="28" rx="4"></rect><rect class="direction-step direction-step-4" x="136" y="98" width="64" height="28" rx="4"></rect>
+              <line class="direction-step direction-step-1" x1="110" y1="40" x2="110" y2="58"></line><polyline class="direction-step direction-step-2" points="105,52 110,58 115,52"></polyline>
+              <line class="direction-step direction-step-3" x1="110" y1="86" x2="52" y2="98"></line><line class="direction-step direction-step-4" x1="110" y1="86" x2="168" y2="98"></line>
+              <circle class="direction-step direction-step-2" cx="52" cy="112" r="4"></circle><circle class="direction-step direction-step-4" cx="168" cy="112" r="4"></circle>
+            </svg>
+          </div>
+          <h3>Direction</h3>
+          <p class="skill-card-text">ヒアリング / 情報整理 / 改善提案</p>
+          <div class="skill-tags"><span>HEARING</span><span>STRUCTURE</span><span>IMPROVEMENT</span></div>
+        </article>
       </div>
     </section>
 
     <section class="service section-pad" id="service">
       <div class="section-label"><span>04</span><span>SERVICE &amp; PRICE</span></div>
       <div class="service-inner">
-        <h2>サービスと料金</h2>
+        <h2 class="fade-in" data-reveal-delay="0">サービスと料金</h2>
         <p class="service-intro">お客様の目的やご希望に合わせて、シンプルで伝わりやすいWebサイトを制作します。</p>
         <div class="service-grid">
-          <article class="service-card">
+          <article class="service-card fade-in" data-reveal-delay="80">
             <div><h3>LP制作</h3><p>商品・サービス紹介向けの1ページ</p></div>
             <p class="service-price">¥30,000〜</p>
           </article>
-          <article class="service-card">
+          <article class="service-card fade-in" data-reveal-delay="180">
             <div><h3>ホームページ制作</h3><p>個人事業主・小規模店舗向け</p></div>
             <p class="service-price">¥50,000〜</p>
           </article>
-          <article class="service-card">
+          <article class="service-card fade-in" data-reveal-delay="280">
             <div><h3>修正・更新</h3><p>対応可能な軽微な修正のみ</p></div>
             <p class="service-price">¥3,000〜</p>
           </article>
@@ -409,10 +716,10 @@
     <section class="contact section-pad" id="contact">
       <div class="section-label"><span>05</span><span>CONTACT</span></div>
       <div class="contact-inner">
-        <p class="eyebrow">Let’s make something thoughtful.</p>
-        <h2>まずは、<br><em>話してみませんか。</em></h2>
-        <p>ホームページを作りたいけれど、何から始めればいいかわからない。<br><br>そんな段階からでも大丈夫です。<br><br>Webサイト制作のご相談やお見積りなど、まずはお気軽にお問い合わせください。</p>
-        <a class="submit-button contact-cta" style="display:inline-flex;align-items:center;text-decoration:none" href="https://docs.google.com/forms/d/e/1FAIpQLSceiUpGnbClZ9Hrnr64wxTIBO7DfAj1Pzaztw5cghG53JrXag/viewform?usp=header" target="_blank" rel="noopener noreferrer">お問い合わせはこちら <span>↗</span></a>
+        <p class="eyebrow fade-in" data-reveal-delay="0">Let’s make something thoughtful.</p>
+        <h2 class="fade-in" data-reveal-delay="80">まずは、<br><em>話してみませんか。</em></h2>
+        <p class="fade-in" data-reveal-delay="200">ホームページを作りたいけれど、何から始めればいいかわからない。<br><br>そんな段階からでも大丈夫です。<br><br>Webサイト制作のご相談やお見積りなど、まずはお気軽にお問い合わせください。</p>
+        <a class="submit-button contact-cta fade-in" data-reveal-delay="320" style="display:inline-flex;align-items:center;text-decoration:none" href="https://docs.google.com/forms/d/e/1FAIpQLSceiUpGnbClZ9Hrnr64wxTIBO7DfAj1Pzaztw5cghG53JrXag/viewform?usp=header" target="_blank" rel="noopener noreferrer">お問い合わせはこちら <span>↗</span></a>
       </div>
     </section>
   </main>
