@@ -39,6 +39,23 @@ if (prefersReducedMotion) {
 
 const skillCards = document.querySelectorAll('.skill-card');
 
+const contactVisuals = document.querySelectorAll('.contact-visual');
+
+if (prefersReducedMotion) {
+  contactVisuals.forEach((visual) => visual.classList.add('is-drawn'));
+} else if (contactVisuals.length) {
+  const contactVisualObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-drawn');
+        contactVisualObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  contactVisuals.forEach((visual) => contactVisualObserver.observe(visual));
+}
+
 if (!prefersReducedMotion && skillCards.length) {
   const skillOnceObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

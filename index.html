@@ -57,6 +57,87 @@
       object-position: center;
     }
 
+    .site-header .logo {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .site-header .logo img {
+      display: block;
+      width: clamp(92px, 10vw, 132px);
+      height: auto;
+    }
+
+    .hero {
+      padding-top: 132px;
+    }
+
+    .hero h1 {
+      font-size: clamp(52px, 9.2vw, 132px);
+    }
+
+    .hero-tagline {
+      margin: 22px 0 0;
+      color: #555;
+      font-family: var(--serif);
+      font-size: clamp(18px, 2.1vw, 28px);
+      letter-spacing: -.05em;
+    }
+
+    .hero-lead {
+      margin-top: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .hero-button {
+      display: inline-flex;
+      width: 156px;
+      height: 42px;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font: 11px var(--mono);
+      text-decoration: none;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    .hero-button-primary {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .hero-button:not(.hero-button-primary) {
+      background: var(--white);
+      color: var(--ink);
+    }
+
+    .hero-button:hover {
+      background: #555;
+      border-color: #555;
+      color: #fff;
+    }
+
+    .hero-bottom {
+      justify-content: flex-start;
+    }
+
+    .scroll-cue {
+      gap: 12px;
+    }
+
+    .scroll-arrow {
+      font-size: 16px;
+      line-height: 1;
+    }
+
     @media (hover: hover) and (pointer: fine) {
       .work-visual .work-preview {
         transition: transform 0.6s ease;
@@ -73,6 +154,15 @@
       .work-visual:hover .work-preview {
         transition: none;
         transform: none;
+      }
+
+      .js .contact-visual .draw-line {
+        animation: none;
+        stroke-dashoffset: 0;
+      }
+
+      .contact .contact-cta span {
+        transition: none;
       }
     }
 
@@ -158,6 +248,145 @@
       margin: 24px 0 0;
       color: #888;
       font: 10px/1.8 var(--mono);
+    }
+
+    .contact {
+      position: relative;
+      overflow: hidden;
+      background: #161716;
+      color: #f0f0eb;
+    }
+
+    .contact::before {
+      position: absolute;
+      top: 0;
+      right: 9vw;
+      left: 9vw;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #b18c45, #e0c47e, #b18c45, transparent);
+      content: '';
+      opacity: .7;
+    }
+
+    .contact .section-label {
+      border-color: #44443f;
+      color: #aaa99f;
+    }
+
+    .contact .contact-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact h2 {
+      max-width: calc(100% - 210px);
+    }
+
+    .contact-visual {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 180px;
+      height: 180px;
+      pointer-events: none;
+    }
+
+    .contact-visual svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .contact-visual .draw-line {
+      fill: none;
+      stroke: #c9a95f;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-width: 1.4;
+    }
+
+    .contact-visual .contact-ring {
+      opacity: .55;
+      stroke: #b18c45;
+      stroke-width: 1;
+    }
+
+    .js .contact-visual .draw-line {
+      stroke-dasharray: 460;
+      stroke-dashoffset: 460;
+    }
+
+    .js .contact-visual.is-drawn .draw-line {
+      animation: contact-draw 1.8s cubic-bezier(.4, 0, .2, 1) forwards;
+    }
+
+    .js .contact-visual.is-drawn .envelope-flap {
+      animation-delay: .3s;
+    }
+
+    .js .contact-visual.is-drawn .contact-ring {
+      animation-delay: .05s;
+    }
+
+    @keyframes contact-draw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    .contact .eyebrow {
+      color: #c4b07e;
+    }
+
+    .contact h2 {
+      color: #f0f0eb;
+      margin-bottom: 16px;
+    }
+
+    .contact-divider {
+      display: block;
+      width: 64px;
+      height: 1px;
+      margin: 0 0 28px;
+      background: linear-gradient(90deg, #98722f, #e0c47e, #98722f);
+    }
+
+    .contact-inner > p:not(.eyebrow) {
+      color: #b7b7b0;
+    }
+
+    .contact .contact-cta {
+      border: 1px solid #c9a95f;
+      background: linear-gradient(135deg, #d8bb73, #98722f);
+      color: #171817;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .18);
+    }
+
+    .contact .contact-cta:hover {
+      border-color: #ead28e;
+      background: linear-gradient(135deg, #e2c982, #b0863a);
+      color: #111;
+    }
+
+    .contact .contact-cta span {
+      display: inline-block;
+      transition: transform .25s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .contact .contact-cta:hover span {
+        transform: translate(3px, -3px);
+      }
+    }
+
+    .site-footer .logo {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .site-footer .logo img {
+      display: block;
+      width: clamp(74px, 8vw, 104px);
+      height: auto;
     }
 
     .skills-heading {
@@ -370,6 +599,10 @@
         font-size: 32px;
       }
 
+      .hero-tagline {
+        margin-top: 18px;
+      }
+
       .about-heading-first,
       .about-heading-second,
       .about-heading-third {
@@ -445,6 +678,63 @@
         padding-right: 6vw;
       }
 
+      .section-pad:not(.hero) {
+        padding-top: 59px;
+        padding-bottom: 59px;
+      }
+
+      .site-header .logo img {
+        width: 94px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 99px;
+        padding-bottom: 23px;
+        justify-content: flex-start;
+      }
+
+      .about {
+        padding-top: 46px;
+      }
+
+      .hero-copy {
+        margin: 24px 0 0;
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 14vw, 82px);
+        line-height: .96;
+      }
+
+      .hero-tagline {
+        margin-top: 18px;
+        font-size: clamp(18px, 5.2vw, 24px);
+        line-height: 1.35;
+      }
+
+      .hero .eyebrow {
+        margin-bottom: 21px;
+      }
+
+      .hero-lead {
+        margin-top: 24px;
+      }
+
+      .hero-actions {
+        width: min(100%, 280px);
+        flex-direction: column;
+        margin-top: 24px;
+      }
+
+      .hero-button {
+        width: 100%;
+      }
+
+      .hero-bottom {
+        margin-top: 18px;
+      }
+
       .work-visual {
         height: auto;
         min-height: 0;
@@ -481,7 +771,7 @@
       .skills-grid {
         grid-template-columns: 1fr;
         gap: 55px;
-        padding-top: clamp(48px, 12vw, 65px);
+        padding-top: clamp(38px, 9.5vw, 52px);
       }
 
       .about-grid {
@@ -490,21 +780,47 @@
 
       .works-heading {
         display: block;
-        padding-top: clamp(48px, 12vw, 65px);
+        padding-top: clamp(38px, 9.5vw, 52px);
       }
 
       .contact-inner {
-        padding-top: clamp(48px, 12vw, 65px);
+        padding-top: clamp(38px, 9.5vw, 52px);
         max-width: 100%;
       }
 
+      .contact h2 {
+        max-width: 100%;
+        padding-top: 0;
+        font-size: clamp(30px, 8.5vw, 42px);
+      }
+
+      .contact-heading-first {
+        display: inline-block;
+        padding-right: clamp(58px, 17vw, 76px);
+      }
+
+      .contact h2 em {
+        white-space: nowrap;
+      }
+
+      .contact-visual {
+        top: 0;
+        width: clamp(54px, 16vw, 72px);
+        height: clamp(54px, 16vw, 72px);
+      }
+
+      .contact .contact-cta {
+        width: 100%;
+        justify-content: space-between;
+      }
+
       .service-inner {
-        padding-top: clamp(48px, 12vw, 65px);
+        padding-top: clamp(38px, 9.5vw, 52px);
       }
 
       .skills-heading {
         display: block;
-        padding-top: clamp(48px, 12vw, 65px);
+        padding-top: clamp(38px, 9.5vw, 52px);
       }
 
       .skills-heading p {
@@ -558,7 +874,7 @@
 <body>
   <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
-    <a class="logo" href="#top" aria-label="nao portfolio ホーム">nao<span>.</span></a>
+    <a class="logo" href="#top" aria-label="nao portfolio ホーム"><img src="nao-logo.png" alt="nao portfolio"></a>
     <button class="menu-toggle" aria-label="メニューを開く" aria-expanded="false">
       <span></span><span></span>
     </button>
@@ -577,11 +893,15 @@
       <div class="hero-copy">
         <p class="eyebrow fade-in" data-reveal-delay="140">Webを、もっと自分らしく。</p>
         <h1 class="fade-in" data-reveal-delay="40">Designing<br><em>quiet impact.</em></h1>
+        <p class="hero-tagline fade-in" data-reveal-delay="160">想いをカタチにするWeb制作。</p>
         <p class="hero-lead fade-in" data-reveal-delay="220">伝えたいことを丁寧に整理して、<br>見る人の記憶に残るWebサイトへ。</p>
+        <div class="hero-actions fade-in" data-reveal-delay="300">
+          <a class="hero-button hero-button-primary" href="#works">制作実績を見る</a>
+          <a class="hero-button" href="#contact">お問い合わせ</a>
+        </div>
       </div>
       <div class="hero-bottom fade-in" data-reveal-delay="340">
-        <a class="scroll-cue" href="#about"><span class="scroll-line"></span>SCROLL TO EXPLORE</a>
-        <div class="hero-mark" aria-hidden="true"><span>01</span><span class="mark-circle"></span></div>
+        <a class="scroll-cue" href="#about">SCROLL <span class="scroll-arrow">↓</span></a>
       </div>
     </section>
 
@@ -629,7 +949,7 @@
           <span class="view-project">VIEW PROJECT <b>↗</b></span>
         </div>
       </a>
-      <p class="fiction-note">※掲載作品はポートフォリオ用に制作した架空案件です。実在の店舗・サービスではありません。</p>
+      <p class="fiction-note">※café hinataはポートフォリオ用に制作した架空のWebサイトです。</p>
     </section>
 
     <section class="skills section-pad" id="skills">
@@ -716,14 +1036,22 @@
     <section class="contact section-pad" id="contact">
       <div class="section-label"><span>05</span><span>CONTACT</span></div>
       <div class="contact-inner">
-        <p class="eyebrow fade-in" data-reveal-delay="0">Let’s make something thoughtful.</p>
-        <h2 class="fade-in" data-reveal-delay="80">まずは、<br><em>話してみませんか。</em></h2>
+        <h2 class="fade-in" data-reveal-delay="80"><span class="contact-heading-first">まずは、</span><br><em>話してみませんか。</em></h2>
+        <div class="contact-visual" aria-hidden="true">
+          <svg viewBox="0 0 220 180" role="img">
+            <circle class="draw-line contact-ring" cx="110" cy="90" r="68"></circle>
+            <rect class="draw-line envelope-body" x="54" y="58" width="112" height="72" rx="3"></rect>
+            <path class="draw-line envelope-flap" d="M55 61l55 45 55-45"></path>
+            <path class="draw-line envelope-fold" d="M55 127l38-31M165 127l-38-31"></path>
+          </svg>
+        </div>
+        <span class="contact-divider fade-in" data-reveal-delay="160" aria-hidden="true"></span>
         <p class="fade-in" data-reveal-delay="200">ホームページを作りたいけれど、何から始めればいいかわからない。<br><br>そんな段階からでも大丈夫です。<br><br>Webサイト制作のご相談やお見積りなど、まずはお気軽にお問い合わせください。</p>
         <a class="submit-button contact-cta fade-in" data-reveal-delay="320" style="display:inline-flex;align-items:center;text-decoration:none" href="https://docs.google.com/forms/d/e/1FAIpQLSceiUpGnbClZ9Hrnr64wxTIBO7DfAj1Pzaztw5cghG53JrXag/viewform?usp=header" target="_blank" rel="noopener noreferrer">お問い合わせはこちら <span>↗</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer section-pad"><a class="logo" href="#top">nao<span>.</span></a><p>© 2026 nao portfolio</p><a href="#top">BACK TO TOP ↑</a></footer>
+  <footer class="site-footer section-pad"><a class="logo" href="#top"><img src="nao-logo.png" alt="nao"></a><p>© 2026 nao web design</p><a href="#top">BACK TO TOP ↑</a></footer>
 </body>
 </html>
