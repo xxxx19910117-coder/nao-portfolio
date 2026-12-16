@@ -238,10 +238,28 @@
     .service-price {
       margin: 0 !important;
       color: var(--ink) !important;
-      font: 600 clamp(24px, 3vw, 36px)/1 var(--sans);
+      font: 600 clamp(34px, 4.2vw, 46px)/1 var(--sans);
       font-style: normal;
       letter-spacing: -0.04em;
       white-space: nowrap;
+    }
+
+    .service-price .price-amount,
+    .service-price .price-from {
+      display: inline-block;
+      line-height: 1;
+      vertical-align: baseline;
+    }
+
+    .service-price .price-amount {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .service-price .price-from {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -.02em;
     }
 
     .service-note {
@@ -590,13 +608,74 @@
     }
 
     @media (min-width: 1025px) {
+      main > .section-pad:not(.hero) {
+        padding-top: 76px;
+        padding-bottom: 76px;
+      }
+
+      .hero-copy {
+        width: min(100%, 980px);
+      }
+
+      .hero h1 {
+        font-size: clamp(48px, 8.3vw, 119px);
+      }
+
+      .hero-lead {
+        font-size: 17px;
+      }
+
+      .hero-actions {
+        gap: 12px;
+        margin-top: 30px;
+      }
+
+      .hero-button {
+        width: 174px;
+        height: 46px;
+        font-size: 12px;
+      }
+
+      .site-header .site-nav {
+        gap: 40px;
+      }
+
+      .site-header .site-nav a {
+        font-size: 12px;
+      }
+
+      .about-grid {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+        gap: 5vw;
+        padding-top: 72px;
+      }
+
+      .about-text {
+        max-width: 520px;
+        padding-top: 0;
+      }
+
+      .lead-text {
+        font-size: 19px;
+      }
+
+      .about-text > p:not(.lead-text) {
+        font-size: 15px;
+      }
+
+      .works-heading,
+      .skills-heading {
+        padding-top: 72px;
+      }
+
+      .service-inner,
+      .contact-inner {
+        padding-top: 72px;
+      }
+
       .about h2 {
         font-size: clamp(34px, 3.8vw, 60px);
         max-width: 640px;
-      }
-
-      .service-price {
-        font-size: 32px;
       }
 
       .hero-tagline {
@@ -699,6 +778,7 @@
       }
 
       .hero-copy {
+        width: 100%;
         margin: 24px 0 0;
       }
 
@@ -722,7 +802,7 @@
       }
 
       .hero-actions {
-        width: min(100%, 280px);
+        width: 100%;
         flex-direction: column;
         margin-top: 24px;
       }
@@ -1018,15 +1098,15 @@
         <div class="service-grid">
           <article class="service-card fade-in" data-reveal-delay="80">
             <div><h3>LP制作</h3><p>商品・サービス紹介向けの1ページ</p></div>
-            <p class="service-price">¥30,000〜</p>
+            <p class="service-price"><span class="price-amount">¥30,000</span><span class="price-from">〜</span></p>
           </article>
           <article class="service-card fade-in" data-reveal-delay="180">
             <div><h3>ホームページ制作</h3><p>個人事業主・小規模店舗向け</p></div>
-            <p class="service-price">¥50,000〜</p>
+            <p class="service-price"><span class="price-amount">¥50,000</span><span class="price-from">〜</span></p>
           </article>
           <article class="service-card fade-in" data-reveal-delay="280">
             <div><h3>修正・更新</h3><p>対応可能な軽微な修正のみ</p></div>
-            <p class="service-price">¥3,000〜</p>
+            <p class="service-price"><span class="price-amount">¥3,000</span><span class="price-from">〜</span></p>
           </article>
         </div>
         <p class="service-note">※料金は目安です。制作内容やページ数によりお見積もりします。ドメイン・サーバー等の費用は別途となる場合があります。</p>
